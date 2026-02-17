@@ -1,0 +1,61 @@
+!
+! Configuration for R1 - Three Subnet Gateway
+! Generated from Cisco IOS Running Configuration
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R1
+!
+! Encrypted Enable Secret Password
+enable secret 5 $1$mERr$mYnAbjBMGmLy0t86yNacy/
+!
+ip cef
+no ipv6 cef
+!
+spanning-tree mode pvst
+!
+! --- Interface Configurations ---
+!
+interface GigabitEthernet0/0
+ description Left_Network
+ ip address 192.168.1.1 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/1
+ description Right_Network
+ ip address 192.168.2.1 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface GigabitEthernet0/2
+ description Future_Expansion_Network
+ ip address 192.168.3.1 255.255.255.0
+ duplex auto
+ speed auto
+ no shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip flow-export version 9
+!
+! --- Management Lines ---
+!
+line con 0
+ stopbits 1
+!
+line aux 0
+ stopbits 1
+!
+line vty 0 4
+ login
+!
+end
